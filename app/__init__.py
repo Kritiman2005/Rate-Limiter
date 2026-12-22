@@ -1,6 +1,7 @@
 import os
 
 from flask import Flask, jsonify
+from werkzeug.middleware.proxy_fix import ProxyFix
 
 from .config import Config, load_secret_key
 from .middlewares.rate_limiter import RateLimiter
@@ -13,7 +14,13 @@ DEMO_PASSWORD = "Demo@12345"
 
 
 def create_app(overrides: dict | None = None) -> Flask:
-    app = Flask(__name__, instance_relative_config=True)
+    on_vercel = bool(os.getenv("VERCEL"))
+    # Vercel's filesystem is read-only apart from /tmp
+    instance_path = "/tmp/instance" if on_vercel else None
+    app = Flask(__name__, instance_path=instance_path, instance_relative_config=True)
+    if on_vercel:
+        # Vercel overwrites X-Forwarded-For with the visitor's IP, so it can be trusted there
+        app.wsgi_app = ProxyFix(app.wsgi_app, x_for=1)
     os.makedirs(app.instance_path, exist_ok=True)
 
     app.config.from_object(Config)

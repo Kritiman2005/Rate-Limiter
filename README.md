@@ -25,6 +25,17 @@ Chrome and Firefox accept Secure cookies on `http://localhost`. For Safari, use 
 
     pip install cryptography && HTTPS=1 python run.py
 
+## Deploying to Vercel (demo only)
+
+`index.py` is the entry point. Set `SECRET_KEY` in the project's environment variables
+(`python -c "import secrets; print(secrets.token_hex(32))"`), otherwise each instance signs
+tokens with its own key.
+
+Vercel runs the app in short-lived instances that share nothing. The SQLite database lives in
+`/tmp` and the limiter in memory, so accounts and sessions can disappear at any time and the
+5-per-60s limit is only enforced per instance. A real deployment needs a hosted database and
+a shared store such as Redis.
+
 ## Settings (environment variables)
 
 | Variable | Default | Meaning |
