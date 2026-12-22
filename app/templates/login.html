@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Login</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/login.css') }}">
+</head>
+<body>
+  <main class="card">
+    <h1>Login</h1>
+    <p class="sub">5 sign-in attempts per 60 seconds</p>
+
+    <form id="form" novalidate>
+      <label>Email
+        <input id="email" type="email" autocomplete="username" required>
+      </label>
+      <label>Password
+        <input id="password" type="password" autocomplete="current-password" minlength="8" required>
+      </label>
+
+      <div class="meter" id="meter" aria-label="Attempts left">
+        <i></i><i></i><i></i><i></i><i></i>
+      </div>
+      <p class="meter-text" id="meterText">5 attempts available</p>
+
+      <p class="message" id="message" role="alert"></p>
+
+      <button id="submit" type="submit">Sign in</button>
+      <button id="toggle" type="button" class="link">No account? Create one</button>
+    </form>
+
+    <p class="hint">Demo account: <code>demo@example.com</code> / <code>Demo@12345</code></p>
+  </main>
+  <script src="{{ url_for('static', filename='js/session.js') }}"></script>
+  <script src="{{ url_for('static', filename='js/login.js') }}"></script>
+</body>
+</html>

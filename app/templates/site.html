@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>HypeOn (demo) · Find &amp; create winning ads with AI</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/site.css') }}">
+</head>
+<body>
+  <div class="ribbon">Practice demo, not affiliated with HypeOn · <a href="https://hypeon.ai" rel="noopener">Visit the real site</a></div>
+  <header>
+    <div class="logo"><span>↗</span> HypeOn</div>
+    <nav><a href="#">Products ⌄</a><a href="#">Free tools</a><a href="#">Pricing</a></nav>
+    <button id="logout" class="pill dark">Sign out</button>
+  </header>
+
+  <main>
+    <div class="art a1"></div><div class="art a2"></div><div class="art a3"></div>
+    <div class="art a4"></div><div class="art a5"></div><div class="art a6"></div>
+
+    <p class="badge">Signed in as {{ email }}</p>
+    <h1>Find &amp; create winning ads <em>with AI</em></h1>
+    <p class="lead">Spy on any brand's ads, then create winning static, video &amp; UGC ads</p>
+    <div class="actions">
+      <button class="cta dark">Create Your AI Ad ✦</button>
+      <button id="check" class="cta light">Check my session</button>
+    </div>
+    <p id="status" class="status" role="status"></p>
+  </main>
+  <script src="{{ url_for('static', filename='js/session.js') }}"></script>
+  <script src="{{ url_for('static', filename='js/site.js') }}"></script>
+</body>
+</html>
